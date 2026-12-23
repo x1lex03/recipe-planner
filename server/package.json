@@ -1,0 +1,21 @@
+{
+  "name": "tarelka-server",
+  "version": "1.0.0",
+  "description": "Серверная часть проекта Тарелка",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "connect-redis": "^11.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "express-session": "^1.19.0",
+    "multer": "^2.5.0",
+    "redis": "^5.8.2"
+  }
+}

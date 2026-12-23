@@ -236,3 +236,75 @@ recipe-planner-node-redis/
 
 Проект выполнен в учебных целях.
 
+Запуск проекта
+
+1. Требования
+
+Перед запуском необходимо установить:
+
+Node.js и npm;
+
+Docker Desktop;
+
+Git.
+
+2. Клонирование проекта
+
+git clone https://github.com/x1lex03/recipe-planner.git
+cd recipe-planner
+
+3. Настройка переменных окружения
+
+В корневой папке проекта необходимо создать файл .env.
+
+Пример содержимого:
+
+SESSION_SECRET=your_session_secret
+REDIS_PASSWORD=your_redis_password
+
+Вместо примеров необходимо указать собственные секретные значения.
+
+Файл .env не следует загружать в GitHub, поскольку он содержит конфиденциальные данные.
+
+4. Запуск Redis
+
+Из корневой папки проекта выполнить:
+
+docker compose -p tarelka up -d
+
+Команда запустит Redis в Docker-контейнере.
+
+5. Запуск Backend
+
+Открыть отдельный терминал и выполнить:
+
+cd server
+npm install
+npm run dev
+
+Backend запускается по адресу:
+
+http://localhost:5000
+
+Для проверки доступности сервера можно открыть:
+
+http://localhost:5000/api/health
+
+6. Запуск Frontend
+
+Открыть ещё один терминал и выполнить:
+
+cd client
+npm install
+npm run dev
+
+Frontend будет доступен по адресу:
+
+http://localhost:5173
+
+7. Завершение работы
+
+Для остановки Redis-контейнера выполнить из корневой папки проекта:
+
+docker compose -p tarelka down
+
